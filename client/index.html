@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>GearTrack - Equipment Management</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container header-content">
+        <a href="#" class="brand">
+          <span class="brand-icon">G</span>
+          <span>GearTrack</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section id="equipment-list-view">
+        <div class="page-heading">
+          <div>
+            <h1>Equipment Inventory</h1>
+            <p>Manage your equipment collection.</p>
+          </div>
+        </div>
+
+        <section class="equipment-section">
+          <div class="section-heading">
+            <h2>Equipment List</h2>
+
+            <button
+              type="button"
+              id="add-equipment-btn"
+              class="btn btn-primary"
+            >
+              + Add Equipment
+            </button>
+          </div>
+
+          <div class="table-container">
+            <table class="equipment-table">
+              <thead>
+                <tr>
+                  <th>Equipment Name</th>
+                  <th>Category</th>
+                  <th>Quantity</th>
+                  <th>Condition</th>
+                  <th>Location</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="equipment-table-body"></tbody>
+            </table>
+
+            <p id="empty-state" hidden>No equipment available.</p>
+          </div>
+
+          <p id="list-loading-indicator" hidden>Loading equipment...</p>
+
+          <div
+            id="pagination-controls"
+            class="pagination-controls"
+            aria-label="Equipment pagination"
+          ></div>
+        </section>
+      </section>
+
+      <section id="equipment-form-view" hidden>
+        <button type="button" id="back-to-list-btn" class="btn btn-secondary">
+          &larr; Back to Equipment List
+        </button>
+
+        <div class="page-heading form-page-heading">
+          <h1 id="form-title">Add Equipment</h1>
+
+          <p>Enter the equipment information below.</p>
+        </div>
+
+        <section class="form-section">
+          <form id="equipment-form" novalidate>
+            <input type="hidden" id="equipment-id" />
+
+            <div class="form-group">
+              <label for="equipment-name"> Equipment Name </label>
+
+              <input
+                type="text"
+                id="equipment-name"
+                name="name"
+                placeholder="e.g. Arduino Uno"
+                maxlength="100"
+                required
+              />
+
+              <small id="name-error" class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="equipment-category"> Category </label>
+
+              <select id="equipment-category" name="category" required>
+                <option value="">Select category</option>
+              </select>
+
+              <small id="category-error" class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="equipment-quantity"> Quantity </label>
+
+              <input
+                type="number"
+                id="equipment-quantity"
+                name="quantity"
+                placeholder="Enter quantity"
+                min="0"
+                step="1"
+                required
+              />
+
+              <small id="quantity-error" class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="equipment-condition"> Condition </label>
+
+              <select id="equipment-condition" name="condition" required>
+                <option value="">Select condition</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Damaged">Damaged</option>
+              </select>
+
+              <small id="condition-error" class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="equipment-location"> Storage Location </label>
+
+              <input
+                type="text"
+                id="equipment-location"
+                name="location"
+                placeholder="e.g. Electronics Lab"
+                maxlength="100"
+                required
+              />
+
+              <small id="location-error" class="field-error"></small>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                id="cancel-form-btn"
+                class="btn btn-secondary"
+              >
+                Cancel
+              </button>
+
+              <button type="submit" id="submit-btn" class="btn btn-primary">
+                Save Equipment
+              </button>
+            </div>
+          </form>
+
+          <p id="loading-indicator" hidden>Processing your request...</p>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

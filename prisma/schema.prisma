@@ -1,0 +1,40 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+
+  items Item[]
+}
+
+model Category {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+
+  items Item[]
+}
+
+model Item {
+  id        Int     @id @default(autoincrement())
+  name      String
+  quantity  Int
+  condition String
+  location  String
+  imagePath String?
+
+  categoryId Int
+  userId     Int
+
+  category Category @relation(fields: [categoryId], references: [id])
+  user     User     @relation(fields: [userId], references: [id])
+}

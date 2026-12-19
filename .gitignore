@@ -1,0 +1,16 @@
+node_modules/
+
+.env
+.env.*
+!.env.example
+
+generated/prisma/
+
+*.log
+npm-debug.log*
+
+.DS_Store
+Thumbs.db
+
+uploads/*
+!uploads/.gitkeep
